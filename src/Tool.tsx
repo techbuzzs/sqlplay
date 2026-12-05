@@ -11,6 +11,17 @@ const initial=():Backup=>({inputs:model.initial,saved:[]});
 function validInputs(value:unknown):value is Inputs{
  if(!value||typeof value!=="object")return false;
  const v=value as Inputs;
+ const fieldKeys=new Set(model.fields.map(field=>field.key));
+ const hidden=Object.entries(model.initial).filter(([key])=>!fieldKeys.has(key));
+ for(const [key,sample] of hidden){
+  const stored=v[key];
+  if(typeof stored!=="string"||stored.length>2000000)return false;
+  if(!/^[{[]/.test(sample))continue;
+  try{
+   const expected:unknown=JSON.parse(sample),parsed:unknown=JSON.parse(stored);
+   if(!parsed||typeof parsed!=="object"||Array.isArray(parsed)!==Array.isArray(expected))return false;
+  }catch{return false;}
+ }
  return model.fields.every(f=>typeof v[f.key]==="string"&&v[f.key].length<=(f.maxLength??100000)&&
   (f.kind!=="select"||f.options?.some(o=>o.value===v[f.key]))&&(f.kind!=="check"||["true","false"].includes(v[f.key])));
 }
@@ -39,7 +50,7 @@ export default function Tool(){
  const update=(next:Inputs)=>{setInputs(next);if(model.autoSave) save({inputs:next,saved:value.saved});};
  const change=(key:string,value:string)=>update({...inputs,[key]:value});
  async function copy(){
-  try{if(result?.text){await shareText(result.text);setNotice("Copied.");trackEvent("activate");trackEvent("share");}}
+  try{if(result?.text){await shareText(result.text);setNotice("Copied.");trackEvent("activate");}}
   catch{setNotice("Clipboard unavailable. Select the text to copy it.");}
  }
  async function exportFile(file:{name:string;blob:Blob;share?:boolean}){
