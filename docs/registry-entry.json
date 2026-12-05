@@ -1,0 +1,21 @@
+{
+  "id": "65",
+  "slug": "sqlplay",
+  "name": "SQL Joins & Window Visualizer",
+  "tagline": "Visualize INNER, LEFT, RIGHT, FULL joins and ROW_NUMBER, RANK, LAG/LEAD window partitions interactively.",
+  "category": "study",
+  "status": "incubating",
+  "hosting": "github-pages",
+  "primaryUrl": "https://sqlplay.004044.xyz",
+  "secondaryUrl": "https://sqlplay.004044.xyz",
+  "related": [
+    "39",
+    "63",
+    "64"
+  ],
+  "tags": [
+    "web",
+    "pwa",
+    "android"
+  ]
+}

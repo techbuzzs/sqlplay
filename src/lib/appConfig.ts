@@ -9,10 +9,11 @@ export const themes = {
 export type Theme = keyof typeof themes;
 
 export const APP_CONFIG = {
-  APP_ID: "starter",
-  APP_SLUG: "focus-planner",
-  APP_NAME: "Focus Planner",
-  APP_SHORT_NAME: "Focus",
-  APP_TAGLINE: "Plan your focus time and breaks in one place.",
-  DEFAULT_THEME: "paper-light" as Theme,
+  APP_ID: "65",
+  APP_SLUG: "sqlplay",
+  APP_NAME: "SQL Joins & Window Visualizer",
+  APP_SHORT_NAME: "SQLPlay",
+  APP_TAGLINE: "Visualize INNER, LEFT, RIGHT, FULL joins and ROW_NUMBER, RANK, LAG/LEAD window partitions interactively.",
+  CATEGORY: "study",
+  DEFAULT_THEME: "terminal-dark" as Theme,
 };
